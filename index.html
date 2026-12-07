@@ -35,7 +35,7 @@
 <div class="modal" id="reportModal"><div class="modalbox"><button class="close" onclick="closeModal('reportModal')">×</button><h2>Signaler cette annonce</h2><p>Expliquez le problème. Le signalement sera transmis à l'équipe de modération.</p><form id="reportForm"><input type="hidden" id="reportListingId"><div class="formgrid"><div class="formfield full"><label>Motif</label><select name="reason"><option>Faux logement</option><option>Argent demandé avant visite</option><option>Frais abusifs</option><option>Harcèlement</option><option>Annonce périmée</option><option>Autre</option></select></div><div class="formfield full"><label>Votre téléphone (facultatif)</label><input name="reporterPhone" type="tel"></div><div class="formfield full"><label>Détails</label><textarea name="description" required></textarea></div></div><button class="primary" type="submit">Envoyer le signalement</button></form><div id="reportResult"></div></div></div>
 <div class="modal" id="stayModal"><div class="modalbox"><button class="close" onclick="closeModal('stayModal')">×</button><h2>Demande de séjour</h2><p id="stayTitle"></p><form id="stayForm"><input type="hidden" id="stayResidenceId"><input type="hidden" id="stayResidenceName"><div class="formgrid"><div class="formfield"><label>Arrivée</label><input name="arrivalDate" type="date" required></div><div class="formfield"><label>Départ</label><input name="departureDate" type="date" required></div><div class="formfield"><label>Nombre de personnes</label><input name="guests" type="number" min="1" value="1" required></div><div class="formfield"><label>Votre nom</label><input name="visitorName" required></div><div class="formfield full"><label>Téléphone</label><input name="visitorPhone" type="tel" required></div><div class="formfield full"><label>Message</label><textarea name="message"></textarea></div></div><div class="alert">La résidence confirme directement la disponibilité et le tarif.</div><button class="primary" type="submit">Envoyer la demande</button></form><div id="stayResult"></div></div></div>
 
-<div class="modal" id="authModal"><div class="modalbox"><button class="close" onclick="closeModal('authModal')">×</button><div class="smallcaps">Espace personnel</div><h2 id="authHeading">Se connecter</h2><p>Accédez à votre espace avec votre adresse e-mail et votre mot de passe.</p><div style="display:flex;gap:8px;margin:14px 0"><button class="ghost" type="button" onclick="setAuthMode('login')">Se connecter</button><button class="ghost" type="button" onclick="setAuthMode('register')">Créer un compte</button></div><form id="authForm"><div class="formgrid"><div class="formfield full" id="authNameWrap" style="display:none"><label>Nom affiché</label><input name="nickname" autocomplete="name"></div><div class="formfield full"><label>Adresse e-mail</label><input name="email" type="email" autocomplete="email" required></div><div class="formfield full"><label>Mot de passe</label><input name="password" type="password" minlength="8" maxlength="8" inputmode="numeric" autocomplete="current-password" required><span class="formhint" id="passwordHint">À la création du compte, choisissez exactement 8 chiffres.</span></div><div class="formfield full"><label>Vérification de sécurité</label><div id="pmCaptcha"></div><span class="formhint">Cochez la case de sécurité avant de continuer.</span></div></div><button class="primary" type="submit" id="authSubmit">Se connecter</button></form><div id="authResult"></div><p class="formhint">L'authentification est assurée par Wix. Ne communiquez jamais votre mot de passe à un propriétaire ou à un agent.</p></div></div>
+<div class="modal" id="authModal"><div class="modalbox"><button class="close" onclick="closeModal('authModal')">×</button><div class="smallcaps">Espace personnel</div><h2 id="authHeading">Se connecter</h2><p>Accédez à votre espace avec votre adresse e-mail et votre mot de passe.</p><div style="display:flex;gap:8px;margin:14px 0"><button class="ghost" type="button" onclick="setAuthMode('login')">Se connecter</button><button class="ghost" type="button" onclick="setAuthMode('register')">Créer un compte</button></div><form id="authForm"><div class="formgrid"><div class="formfield full" id="authNameWrap" style="display:none"><label>Nom affiché</label><input name="nickname" autocomplete="name"></div><div class="formfield full"><label>Adresse e-mail</label><input name="email" type="email" autocomplete="email" required></div><div class="formfield full"><label>Mot de passe</label><input name="password" type="password" minlength="12" maxlength="128" autocomplete="current-password" required><span class="formhint" id="passwordHint">À la création du compte, choisissez un mot de passe d’au moins 12 caractères.</span></div><div class="formfield full"><label>Vérification de sécurité</label><div id="pmCaptcha"></div><span class="formhint">Cochez la case de sécurité avant de continuer.</span></div></div><button class="primary" type="submit" id="authSubmit">Se connecter</button></form><div id="authResult"></div><p class="formhint">L'authentification est assurée par Wix. Ne communiquez jamais votre mot de passe à un propriétaire ou à un agent.</p></div></div>
 <div class="toast" id="toast"></div>
 <script>
 const WIX_CLIENT_ID='67400b59-da67-4689-b9f5-cada5ec93397';
@@ -99,12 +99,12 @@ window.setAuthMode = (mode) => {
   document.getElementById("authNameWrap").style.display = mode === "register" ? "flex" : "none";
   const passwordInput = document.querySelector('#authForm [name="password"]);
   passwordInput.autocomplete = mode === "register" ? "new-password" : "current-password";
-  passwordInput.inputMode = mode === "register" ? "numeric" : "text";
-  passwordInput.maxLength = mode === "register" ? 8 : 128;
-  passwordInput.minLength = mode === "register" ? 8 : 1;
-  passwordInput.pattern = mode === "register" ? "[0-9]{8}" : ".*";
-  passwordInput.title = mode === "register" ? "Saisissez exactement 8 chiffres." : "Saisissez votre mot de passe.";
-  document.getElementById("passwordHint").textContent = mode === "register" ? "À la création du compte, choisissez exactement 8 chiffres." : "Saisissez le mot de passe associé à votre compte.";
+  passwordInput.inputMode = "text";
+  passwordInput.maxLength = 128;
+  passwordInput.minLength = mode === "register" ? 12 : 1;
+  passwordInput.removeAttribute("pattern");
+  passwordInput.title = mode === "register" ? "Saisissez au moins 12 caractères." : "Saisissez votre mot de passe.";
+  document.getElementById("passwordHint").textContent = mode === "register" ? "À la création du compte, choisissez un mot de passe d’au moins 12 caractères." : "Saisissez le mot de passe associé à votre compte.";
   document.getElementById("authResult").innerHTML = "";
   pmCaptchaToken = null;
   if (window.grecaptcha?.enterprise && pmCaptchaWidgetId !== null) window.grecaptcha.enterprise.reset(pmCaptchaWidgetId);
@@ -137,10 +137,10 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
         result.innerHTML = verified.state === "SUCCESS" ? '<div class="success">Adresse vérifiée. Vous êtes connecté.</div>' : '<div class="alert">La vérification n’a pas abouti. Vérifiez le code reçu.</div>';
       };
     } else {
-      result.innerHTML = '<div class="alert">' + String(response.error || response.errorCode || "La connexion nécessite une étape supplémentaire ou une vérification.") + '</div>';
+      result.innerHTML = '<div class="alert">' + esc(response.error || response.errorCode || "La connexion nécessite une étape supplémentaire ou une vérification.") + '</div>';
     }
   } catch (error) {
-    result.innerHTML = '<div class="alert">Connexion impossible pour le moment : ' + String(error.message || error) + '</div>';
+    result.innerHTML = '<div class="alert">Connexion impossible pour le moment : ' + esc(error.message || error) + '</div>';
   } finally {
     button.disabled = false;
     button.textContent = authMode === "register" ? "Créer mon compte" : "Se connecter";
