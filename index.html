@@ -118,7 +118,7 @@ document.getElementById("authForm").addEventListener("submit", async (event) => 
   button.disabled = true;
   button.textContent = "Patientez…";
   try {
-    if (authMode === "register" && !/^\d{8}$/.test(data.password)) throw new Error("Le mot de passe doit contenir exactement 8 chiffres.");
+    if (authMode === "register" && String(data.password || "").length < 12) throw new Error("Le mot de passe doit contenir au moins 12 caractères.");
     if (!pmCaptchaToken) throw new Error("Veuillez cocher la vérification de sécurité, puis réessayer.");
     const captchaToken = pmCaptchaToken;
     const response = authMode === "register"
